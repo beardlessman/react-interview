@@ -2,6 +2,7 @@ import { type ComponentType } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { BrowserRouter, Link, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { QuestionsPage } from './QuestionsPage';
+import { RoadmapPage } from './RoadmapPage';
 import './markdown.css';
 
 type TaskItem = {
@@ -160,6 +161,21 @@ function HomePage() {
     <main style={{ padding: 24, maxWidth: 640 }}>
       <h1 style={{ marginTop: 0 }}>React Interview</h1>
 
+      <section style={{ marginBottom: 32 }}>
+        <h2>Roadmap</h2>
+        <p style={{ color: '#444' }}>
+          Вопросы по категориям.
+        </p>
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <Link to="/roadmap" style={examLinkStyle}>
+            English
+          </Link>
+          <Link to="/roadmap/ru" style={examLinkStyle}>
+            Русский
+          </Link>
+        </div>
+      </section>
+
       {exams.map((exam) => (
         <section key={exam.enPath} style={{ marginBottom: 32 }}>
           <h2>{exam.title}</h2>
@@ -285,6 +301,8 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/roadmap" element={<RoadmapPage locale="en" />} />
+        <Route path="/roadmap/ru" element={<RoadmapPage locale="ru" />} />
         <Route path="/questions" element={<QuestionsPage subject="js" locale="en" />} />
         <Route path="/questions/ru" element={<QuestionsPage subject="js" locale="ru" />} />
         <Route path="/react-questions" element={<QuestionsPage subject="react" locale="en" />} />

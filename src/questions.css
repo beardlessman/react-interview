@@ -272,3 +272,53 @@
   max-width: none;
   font-size: 0.95rem;
 }
+
+.roadmap-toc {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roadmap-category > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e5e5;
+  user-select: none;
+}
+
+.roadmap-category > summary::-webkit-details-marker {
+  display: none;
+}
+
+.roadmap-category > summary h2 {
+  margin: 0;
+  flex: 1;
+  font-size: 1.25rem;
+}
+
+.roadmap-category > summary::after {
+  content: '+';
+  flex: 0 0 auto;
+  color: #777;
+  font-weight: 400;
+}
+
+.roadmap-category[open] > summary::after {
+  content: '−';
+}
+
+.roadmap-category > .questions-list {
+  margin-top: 12px;
+}
+
+.question-marker {
+  flex: 0 0 auto;
+  line-height: 1.4;
+}
